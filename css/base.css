@@ -1,0 +1,170 @@
+/* ================= مشاور هوشمند درسی — استایل پایه و چیدمان ================= */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: 'Vazirmatn', 'Segoe UI', Tahoma, 'Iranian Sans', system-ui, -apple-system, sans-serif;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 62px;
+
+  /* تم تیره (پیش‌فرض) — سرمه‌ای/آبی‌سبز */
+  --bg: #07141f;
+  --bg-grad: radial-gradient(1200px 500px at 85% -10%, rgba(45, 212, 191, 0.10), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(56, 189, 248, 0.09), transparent 60%);
+  --surface: #0d2132;
+  --surface-2: #122b3f;
+  --surface-3: #17364e;
+  --line: rgba(148, 197, 214, 0.15);
+  --line-strong: rgba(148, 197, 214, 0.28);
+  --text: #e9f2f6;
+  --text-2: #b7ccd8;
+  --muted: #8aa6b6;
+  --teal: #2dd4bf;
+  --teal-ink: #04211d;
+  --blue: #38bdf8;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --green: #34d399;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --input-bg: #0a1b2a;
+  --overlay: rgba(2, 8, 14, 0.72);
+}
+
+html[data-theme='light'] {
+  --bg: #eef4f6;
+  --bg-grad: radial-gradient(1200px 500px at 85% -10%, rgba(13, 148, 136, 0.10), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(2, 132, 199, 0.08), transparent 60%);
+  --surface: #ffffff;
+  --surface-2: #f3f8fa;
+  --surface-3: #e6f0f4;
+  --line: rgba(15, 60, 80, 0.12);
+  --line-strong: rgba(15, 60, 80, 0.24);
+  --text: #0f2634;
+  --text-2: #29465a;
+  --muted: #56707f;
+  --teal: #0d9488;
+  --teal-ink: #ffffff;
+  --blue: #0284c7;
+  --amber: #b45309;
+  --rose: #e11d48;
+  --violet: #7c3aed;
+  --green: #059669;
+  --shadow: 0 8px 24px rgba(15, 60, 80, 0.10);
+  --input-bg: #f6fafb;
+  --overlay: rgba(10, 30, 42, 0.55);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+html { background: var(--bg); }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+button, input, select, textarea { font-family: inherit; font-size: 15px; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.5; }
+p { margin: 0; }
+a { color: var(--teal); }
+input[type='number'] { direction: ltr; text-align: center; }
+input[type='time'], input[type='date'] { direction: ltr; text-align: center; }
+::selection { background: rgba(45, 212, 191, 0.35); }
+
+/* ---------- چیدمان کلی ---------- */
+.app { max-width: 620px; margin: 0 auto; min-height: 100dvh; position: relative; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 30;
+  padding-top: var(--safe-top);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 12px; flex: none;
+  display: grid; place-items: center;
+  color: var(--teal-ink);
+  background: linear-gradient(140deg, #2dd4bf, #38bdf8);
+  box-shadow: 0 6px 16px rgba(45, 212, 191, 0.28);
+}
+.brand-mark svg { width: 21px; height: 21px; }
+.brand-text { min-width: 0; }
+.brand-text h1 { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+.brand-text p { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.countdown-chip {
+  flex: none; border: 1px solid rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.12); color: var(--teal);
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+
+.view { padding: 14px 14px calc(var(--nav-h) + var(--safe-bottom) + 28px); outline: none; }
+.tab-panel > * + * { margin-top: 14px; }
+.tab-panel { animation: fadeUp 0.22s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- منوی پایین ---------- */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  max-width: 620px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding: 6px 6px calc(6px + var(--safe-bottom));
+}
+.nav-btn {
+  border: 0; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 2px 5px; border-radius: 14px; font-size: 11px; font-weight: 700;
+  transition: color 0.15s, background 0.15s;
+  min-height: 46px;
+}
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn.active { color: var(--teal); background: rgba(45, 212, 191, 0.10); }
+
+/* ---------- کارت‌ها ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.card-title { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
+.card-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.section-hint { font-size: 12.5px; color: var(--muted); line-height: 1.9; }
+.hr { height: 1px; background: var(--line); margin: 10px 0; border: 0; }
