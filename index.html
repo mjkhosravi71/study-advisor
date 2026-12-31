@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشاور هوشمند درسی</title>
+<meta name="description" content="مشاور هوشمند درسی: برنامه‌ریز هفتگی، جبران عقب‌افتادگی، آزمون، تحلیل کارنامه و نمودار پیشرفت — کاملاً آفلاین">
+<meta name="theme-color" content="#081621">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مشاور درسی">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="app-header" id="appHeader">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 8l2 2 4-4"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>مشاور هوشمند درسی</h1>
+          <p id="headerSub">همراه آفلاین مطالعه</p>
+        </div>
+      </div>
+      <button class="countdown-chip" id="countdownChip" type="button" aria-label="تاریخ آزمون هدف"></button>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="منوی اصلی">
+    <button class="nav-btn" data-tab="today" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>
+      <span>امروز</span>
+    </button>
+    <button class="nav-btn" data-tab="planner" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17.5h6"/></svg>
+      <span>برنامه‌ریز</span>
+    </button>
+    <button class="nav-btn" data-tab="exams" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8a2 2 0 0 1 2 2v1H6V6a2 2 0 0 1 2-2z"/><rect x="4" y="7" width="16" height="14" rx="2.5"/><path d="M8 12h8M8 16h5"/></svg>
+      <span>آزمون</span>
+    </button>
+    <button class="nav-btn" data-tab="progress" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 16l4.5-4.5 3 3L19 8"/><path d="M15 8h4v4"/></svg>
+      <span>پیشرفت</span>
+    </button>
+    <button class="nav-btn" data-tab="advisor" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+      <span>مشاور</span>
+    </button>
+  </nav>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="modalRoot" class="modal-root" aria-hidden="true"></div>
+</div>
+
+<script src="./js/core.js"></script>
+<script src="./js/charts.js"></script>
+<script src="./js/planner.js"></script>
+<script src="./js/view-today.js"></script>
+<script src="./js/view-planner.js"></script>
+<script src="./js/view-exams.js"></script>
+<script src="./js/view-progress.js"></script>
+<script src="./js/view-advisor.js"></script>
+<script src="./js/sample.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
